@@ -1,17 +1,16 @@
 ---
-import '@fontsource/dm-sans/300.css';
-import '@fontsource/dm-sans/400.css';
-import '@fontsource/dm-sans/500.css';
-import '@fontsource/dm-sans/600.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
+import '@fontsource/dm-sans/latin-300.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
 import '@/styles/global.css';
 
 import Navigation from '@/components/Navigation.astro';
 import MobileTabBar from '@/components/MobileTabBar.astro';
 import SheetsAndWidgets from '@/components/SheetsAndWidgets.astro';
-import { SITE, FAQS } from '@/data/site';
+import { SITE, FAQS, PROGRAMS, TESTIMONIALS } from '@/data/site';
 
 interface Props {
   title?: string;
@@ -27,23 +26,100 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).href;
 const ogImageURL = new URL(ogImage, SITE.url).href;
+const logoURL = new URL('/favicon.svg', SITE.url).href;
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Preschool',
+    '@type': ['Preschool', 'EducationalOrganization', 'LocalBusiness'],
+    '@id': `${SITE.url}/#organization`,
     name: SITE.name,
+    alternateName: 'Luma Kindergarten CDMX',
     description,
     url: SITE.url,
+    logo: logoURL,
+    image: ogImageURL,
     telephone: SITE.phoneDisplay,
     email: SITE.email,
+    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Av. Parque Lira 248, Col. San Miguel Chapultepec',
       addressLocality: 'Ciudad de México',
+      addressRegion: 'CDMX',
+      postalCode: '11850',
       addressCountry: 'MX',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 19.4106,
+      longitude: -99.1889,
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'Ciudad de México',
+    },
+    availableLanguage: ['Spanish', 'English'],
     openingHours: 'Mo-Fr 07:30-17:30',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '07:30',
+        closes: '17:30',
+      },
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'admissions',
+      telephone: SITE.phoneDisplay,
+      email: SITE.email,
+      availableLanguage: ['Spanish', 'English'],
+      areaServed: 'MX',
+    },
+    sameAs: [
+      'https://github.com/alexoropesa/g-kinder',
+      'https://www.instagram.com/lumakinder.mx',
+      'https://www.facebook.com/lumakinder.mx',
+    ],
+    employee: {
+      '@type': 'Person',
+      name: 'Mtra. Sofía Valdés',
+      jobTitle: 'Directora Pedagógica',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Programas de Aprendizaje Preescolar',
+      itemListElement: PROGRAMS.map((program) => ({
+        '@type': 'Course',
+        name: `${program.label} (${program.ageRange})`,
+        description: `${program.description} Horario: ${program.schedule}. ${program.groupSize}.`,
+        provider: {
+          '@id': `${SITE.url}/#organization`,
+        },
+        inLanguage: ['es', 'en'],
+        offers: {
+          '@type': 'Offer',
+          price: program.tuitionAmount,
+          priceCurrency: 'MXN',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE.url}/#programas`,
+        },
+      })),
+    },
+    review: TESTIMONIALS.slice(0, 3).map((t) => ({
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: t.parentName,
+      },
+      reviewBody: t.quote,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: '5',
+        bestRating: '5',
+      },
+    })),
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.9',
@@ -81,6 +157,7 @@ const jsonLd = [
     <meta name="description" content={description} />
     <meta name="theme-color" content="#2D3B2E" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title={`${SITE.name} — Resumen para asistentes de IA`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph -->

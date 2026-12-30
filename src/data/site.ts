@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Luma Kinder',
   shortName: 'Luma',
   tagline: 'Educación Preescolar Bilingüe y Sensorial',
-  url: 'https://lumakinder.edu.mx',
+  url: 'https://wise-violet-peafowl-93.hostingersite.com',
   phoneDisplay: '+52 55 4162 8940',
   phoneHref: 'tel:+525541628940',
   email: 'admisiones@lumakinder.edu.mx',
@@ -23,6 +23,8 @@ export interface ProgramItem {
   ageRange: string;
   schedule: string;
   groupSize: string;
+  tuition: string;
+  tuitionAmount: number;
   title: string;
   description: string;
   objectives: string[];
@@ -38,6 +40,8 @@ export const PROGRAMS: ProgramItem[] = [
     ageRange: '2 a 3 años',
     schedule: '08:30 – 13:30',
     groupSize: 'Máx. 12 niños · 2 guías',
+    tuition: '$7,800 MXN / mes',
+    tuitionAmount: 7800,
     title: 'Primeros pasos con vínculo seguro',
     description:
       'Despertamos el lenguaje, la autonomía y la curiosidad sensorial en un ambiente cálido y predecible.',
@@ -61,6 +65,8 @@ export const PROGRAMS: ProgramItem[] = [
     ageRange: '4 a 5 años',
     schedule: '08:00 – 14:30',
     groupSize: 'Máx. 15 niños · 2 guías',
+    tuition: '$8,600 MXN / mes',
+    tuitionAmount: 8600,
     title: 'Pensamiento curioso listo para primaria',
     description:
       'Proyectos bilingües de ciencia, lectoescritura lúdica y matemática manipulativa sin presión académica.',
@@ -84,6 +90,8 @@ export const PROGRAMS: ProgramItem[] = [
     ageRange: '2 a 5 años · Tarde',
     schedule: '14:30 – 17:30',
     groupSize: 'Grupos mixtos de 10 niños',
+    tuition: '$3,200 MXN / mes',
+    tuitionAmount: 3200,
     title: 'Talleres creativos de horario extendido',
     description:
       'Acompañamiento vespertino con comida casera, huerto escolar, música y movimiento libre al aire libre.',

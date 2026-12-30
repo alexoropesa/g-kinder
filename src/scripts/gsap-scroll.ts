@@ -126,7 +126,7 @@ export function initGsapScrollEngine(): () => void {
         if (words.length > 0) {
           gsap.fromTo(
             words,
-            { opacity: 0.22 },
+            { opacity: 0.58 },
             {
               opacity: 1,
               stagger: 0.06,

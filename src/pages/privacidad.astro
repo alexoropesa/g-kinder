@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FooterSection from '@/components/FooterSection.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Política de Privacidad · ${SITE.name}`}
+  description="Aviso de privacidad y tratamiento de datos personales de menores y tutores en Luma Kinder conforme a estándares de protección de datos."
+>
+  <article class="w-full bg-canvas pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+      <div class="max-w-3xl flex flex-col gap-10">
+        <header class="flex flex-col gap-4">
+          <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+            Protección de Datos · Menores y Tutores
+          </p>
+          <h1 class="font-heading text-[34px] sm:text-[48px] font-light leading-[1.1] tracking-[-0.02em] text-ink-primary">
+            Política de privacidad
+          </h1>
+          <p class="text-[16px] leading-[1.6] text-ink-secondary">
+            En {SITE.name} protegemos con rigor la información personal de familias, tutores y menores conforme a la Ley Federal de Protección de Datos Personales y principios de privacidad GDPR.
+          </p>
+        </header>
+
+        <section class="flex flex-col gap-3">
+          <h2 class="font-heading text-[24px] font-normal text-ink-primary">
+            1. Responsable del tratamiento
+          </h2>
+          <p class="text-[15px] leading-[1.65] text-ink-secondary">
+            {SITE.name}, con domicilio en {SITE.address}, es responsable del resguardo y uso legítimo de los datos proporcionados a través de nuestros formularios de admisiones y canales directos de contacto.
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-3">
+          <h2 class="font-heading text-[24px] font-normal text-ink-primary">
+            2. Datos recabados y finalidad
+          </h2>
+          <p class="text-[15px] leading-[1.65] text-ink-secondary">
+            Recabamos únicamente el nombre del padre, madre o tutor, teléfono de contacto, correo electrónico, rango de edad del menor y fecha preferida para visita escolar. Estos datos se utilizan exclusivamente para coordinar el tour escolar, resolver dudas pedagógicas y enviar el folleto informativo solicitado.
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-3">
+          <h2 class="font-heading text-[24px] font-normal text-ink-primary">
+            3. Protección especial de datos de menores
+          </h2>
+          <p class="text-[15px] leading-[1.65] text-ink-secondary">
+            Nunca recabamos fotografías, historial médico ni datos sensibles de menores mediante este sitio web. Ningún dato de contacto se comparte, vende o cede a terceros ajenos al proceso de admisiones escolares.
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-3">
+          <h2 class="font-heading text-[24px] font-normal text-ink-primary">
+            4. Derechos de acceso, rectificación y cancelación
+          </h2>
+          <p class="text-[15px] leading-[1.65] text-ink-secondary">
+            Puedes solicitar el acceso, actualización o eliminación definitiva de tus datos en cualquier momento escribiendo a{' '}
+            <a href={`mailto:${SITE.email}`} class="text-accent-forest font-medium underline underline-offset-2">
+              {SITE.email}
+            </a>{' '}
+            o comunicándote al{' '}
+            <a href={SITE.phoneHref} class="text-accent-forest font-medium underline underline-offset-2">
+              {SITE.phoneDisplay}
+            </a>.
+          </p>
+        </section>
+
+        <div class="pt-4">
+          <a href="/" class="btn-split btn-split-forest">
+            <span>Volver al inicio</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <FooterSection />
+</BaseLayout>

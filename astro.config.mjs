@@ -4,14 +4,22 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://lumakinder.edu.mx',
+  site: 'https://wise-violet-peafowl-93.hostingersite.com',
   output: 'static',
+  build: {
+    inlineStylesheets: 'always',
+  },
   adapter: node({
     mode: 'standalone',
   }),
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/404'),
+      customPages: [
+        'https://wise-violet-peafowl-93.hostingersite.com/',
+        'https://wise-violet-peafowl-93.hostingersite.com/folleto-luma-kinder.html',
+      ],
+      lastmod: new Date(),
     }),
   ],
   image: {

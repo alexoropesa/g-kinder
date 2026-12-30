@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FooterSection from '@/components/FooterSection.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Página no encontrada (404) · ${SITE.name}`}
+  description="La página que buscas no existe o fue movida. Regresa al inicio de Luma Kinder para explorar nuestros programas preescolares."
+>
+  <section class="w-full bg-canvas pt-36 pb-24 sm:pt-44 sm:pb-32">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+      <div class="max-w-xl flex flex-col items-start gap-6">
+        <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+          Error 404
+        </p>
+        <h1 class="font-heading text-[36px] sm:text-[52px] font-light leading-[1.08] tracking-[-0.02em] text-ink-primary">
+          Esta página no está disponible.
+        </h1>
+        <p class="text-[16px] leading-[1.6] text-ink-secondary">
+          El enlace que seguiste puede haber cambiado. Puedes volver al inicio para conocer nuestros programas y agendar tu tour escolar.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="/" class="btn-split btn-split-forest">
+            <span>Volver al inicio</span>
+          </a>
+          <a
+            href="/#admisiones"
+            class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[12px] bg-surface-warm text-ink-primary text-[14px] font-medium hover:bg-surface-muted transition-colors"
+          >
+            Agendar tour escolar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <FooterSection />
+</BaseLayout>

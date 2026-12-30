@@ -3,13 +3,14 @@ import Icon from '@/components/Icon.astro';
 import { SITE, WHATSAPP_URL } from '@/data/site';
 
 const exploreLinks = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#confianza', label: 'Nuestro impacto' },
-  { href: '#programas', label: 'Programas' },
-  { href: '#enfoque', label: 'Metodología' },
-  { href: '#instalaciones', label: 'Instalaciones' },
-  { href: '#testimonios', label: 'Familias' },
-  { href: '#faq', label: 'Preguntas frecuentes' },
+  { href: '/#inicio', label: 'Inicio' },
+  { href: '/#confianza', label: 'Nosotros e impacto' },
+  { href: '/#programas', label: 'Programas y colegiaturas' },
+  { href: '/#enfoque', label: 'Metodología' },
+  { href: '/#instalaciones', label: 'Instalaciones' },
+  { href: '/#testimonios', label: 'Familias' },
+  { href: '/#faq', label: 'Preguntas frecuentes' },
+  { href: '/#admisiones', label: 'Admisiones y contacto' },
 ];
 ---
 
@@ -118,13 +119,20 @@ const exploreLinks = [
     <!-- Bottom Legal Row -->
     <div class="mt-14 lg:mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-ink-secondary">
       <p>© 2026 {SITE.name}. Todos los derechos reservados.</p>
-      <button
-        type="button"
-        data-open-sheet="privacy-sheet"
-        class="text-left sm:text-right text-ink-primary hover:text-accent-forest underline underline-offset-4 cursor-pointer bg-transparent border-0 p-0 text-[13px]"
-      >
-        Política de privacidad
-      </button>
+      <div class="flex flex-wrap items-center gap-6">
+        <a
+          href="/folleto-luma-kinder.html"
+          class="text-ink-primary hover:text-accent-forest underline underline-offset-4 text-[13px]"
+        >
+          Folleto y colegiaturas
+        </a>
+        <a
+          href="/privacidad"
+          class="text-ink-primary hover:text-accent-forest underline underline-offset-4 text-[13px]"
+        >
+          Política de privacidad
+        </a>
+      </div>
     </div>
   </div>
 </footer>

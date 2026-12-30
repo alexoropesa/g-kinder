@@ -36,9 +36,17 @@ import admissionsImg from '@/assets/images/program-kinder.jpg';
         </div>
       </div>
 
-      <!-- Right Single-Layer Warm Form Surface (FR-01 + NFR-03) -->
+      <!-- Right Single-Layer Warm Form Surface (FR-01 + NFR-03 + WebMCP) -->
       <div data-gsap-form-card class="lg:col-span-7 rounded-[24px] bg-surface-warm p-6 sm:p-10 flex flex-col justify-center">
-        <form id="admissions-form" novalidate class="flex flex-col gap-6">
+        <form
+          id="admissions-form"
+          action="/api/admissions"
+          method="post"
+          toolname="schedule_school_tour"
+          tooldescription="Agenda una visita guiada gratuita de 45 minutos en Luma Kinder (CDMX) para familias con niños de 2 a 5 años."
+          novalidate
+          class="flex flex-col gap-6"
+        >
           <!-- Fields Group (consistent 20px field rhythm) -->
           <div class="flex flex-col gap-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">

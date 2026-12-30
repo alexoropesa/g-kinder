@@ -1,0 +1,29 @@
+# Luma Kinder
+
+> Educación preescolar bilingüe (español–inglés) y sensorial con pedagogía Montessori para niños de 2 a 5 años en Ciudad de México. Grupos reducidos (proporción 1:6), cocina orgánica propia y 650 m² de jardín educativo.
+
+## Programas y Colegiaturas
+
+- [Pre-Kinder (2 a 3 años)](https://wise-violet-peafowl-93.hostingersite.com/#programas): Horario 08:30 – 13:30. Máximo 12 niños con 2 guías. Colegiatura mensual: $7,800 MXN. Vínculo seguro, autonomía, juego sensorial e inmersión bilingüe diaria.
+- [Kindergarten (4 a 5 años)](https://wise-violet-peafowl-93.hostingersite.com/#programas): Horario 08:00 – 14:30. Máximo 15 niños con 2 guías. Colegiatura mensual: $8,600 MXN. Lectoescritura lúdica, matemática manipulativa, proyectos bilingües y regulación emocional.
+- [Actividades Vespertinas (2 a 5 años)](https://wise-violet-peafowl-93.hostingersite.com/#programas): Horario 14:30 – 17:30. Grupos de 10 niños. Colegiatura mensual: $3,200 MXN. Comida casera balanceada, huerto orgánico, atelier de arte, música y yoga infantil.
+
+## Metodología e Instalaciones
+
+- [Nuestro Enfoque](https://wise-violet-peafowl-93.hostingersite.com/#enfoque): Cuatro pilares — Juego con propósito (Montessori), Inmersión bilingüe 50/50, Educación emocional con disciplina positiva, y Naturaleza y arte.
+- [Instalaciones y Seguridad](https://wise-violet-peafowl-93.hostingersite.com/#instalaciones): Acceso biométrico exclusivo para tutores registrados, circuito cerrado en áreas comunes, aulas ventiladas con luz natural, enfermería pediátrica y cocina orgánica propia. Dirección Pedagógica: Mtra. Sofía Valdés (16 años en educación inicial).
+
+## Admisiones y Recursos
+
+- [Agendar Tour Escolar](https://wise-violet-peafowl-93.hostingersite.com/#admisiones): Visita guiada individual de 45 minutos sin costo en campus (Av. Parque Lira 248, Col. San Miguel Chapultepec, CDMX). Horario de atención: Lunes a Viernes, 07:30 – 17:30.
+- [Folleto de Programas y Colegiaturas 2026–2027](https://wise-violet-peafowl-93.hostingersite.com/folleto-luma-kinder.html): Guía imprimible con niveles, horarios, colegiaturas y contacto de admisiones.
+- [Política de Privacidad](https://wise-violet-peafowl-93.hostingersite.com/privacidad): Aviso de privacidad y protección de datos de menores y tutores.
+- [Preguntas Frecuentes](https://wise-violet-peafowl-93.hostingersite.com/#faq): Requisitos de edad, adaptación gradual de 2 semanas, seguridad, alimentación y tours escolares.
+- [Documentación Completa para IA](https://wise-violet-peafowl-93.hostingersite.com/llms-full.txt): Versión completa con rutinas diarias, preguntas frecuentes y testimonios.
+- [MCP Server Card](https://wise-violet-peafowl-93.hostingersite.com/.well-known/mcp/server-card.json): Descubrimiento estructurado de capacidades y herramientas para agentes.
+
+## Contacto
+
+- Teléfono / WhatsApp: +52 55 4162 8940
+- Correo de admisiones: admisiones@lumakinder.edu.mx
+- Dirección: Av. Parque Lira 248, Col. San Miguel Chapultepec, Ciudad de México, México

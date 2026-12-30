@@ -1,0 +1,54 @@
+{
+  "serverInfo": {
+    "name": "luma-kinder-web",
+    "title": "Luma Kinder — Admisiones y Programas Preescolares",
+    "version": "1.0.0",
+    "description": "Información institucional, programas Montessori bilingües (2 a 5 años), colegiaturas y reserva de tours escolares gratuitos en Luma Kinder (CDMX)."
+  },
+  "protocolVersion": "2025-06-18",
+  "documentationUrl": "https://wise-violet-peafowl-93.hostingersite.com/llms.txt",
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true
+  },
+  "tools": [
+    {
+      "name": "schedule_school_tour",
+      "description": "Agenda una visita guiada individual y gratuita de 45 minutos en Luma Kinder.",
+      "endpoint": "https://wise-violet-peafowl-93.hostingersite.com/api/admissions",
+      "method": "POST",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parentName": { "type": "string" },
+          "phone": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "childAge": { "type": "string", "enum": ["2 años", "3 años", "4 años", "5 años"] },
+          "visitDate": { "type": "string", "format": "date" },
+          "privacyConsent": { "type": "boolean" }
+        },
+        "required": ["parentName", "phone", "email", "childAge", "visitDate", "privacyConsent"]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://wise-violet-peafowl-93.hostingersite.com/llms.txt",
+      "name": "Resumen para LLMs",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://wise-violet-peafowl-93.hostingersite.com/llms-full.txt",
+      "name": "Documentación Completa Institucional",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://wise-violet-peafowl-93.hostingersite.com/folleto-luma-kinder.html",
+      "name": "Folleto de Programas y Colegiaturas 2026-2027",
+      "mimeType": "text/html"
+    }
+  ]
+}
