@@ -275,42 +275,34 @@ export function initMotionUI() {
   });
 
   /* =========================================================================
-     5. FAQ Physical Accordion (Motion reveal + icon spring + ScrollTrigger refresh)
+     5. FAQ Physical Accordion (Smooth grid-rows open/close + Motion icon press + ScrollTrigger refresh)
      ========================================================================= */
   const faqTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]'));
   faqTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      const wasOpen = trigger.getAttribute('aria-expanded') === 'true';
+      const nextOpen = !wasOpen;
       const panelId = trigger.getAttribute('aria-controls');
       const panel = panelId ? document.getElementById(panelId) : null;
       const iconCircle = trigger.querySelector<HTMLElement>('.faq-toggle-icon');
 
-      trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
 
       if (iconCircle && !prefersReducedMotion()) {
         animate(
           iconCircle,
-          { scale: [0.9, 1], rotate: expanded ? [-15, 0] : [15, 0] },
-          { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+          { scale: [0.88, 1] },
+          { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
         );
       }
 
       if (panel) {
-        if (!expanded) {
-          panel.hidden = false;
-          if (!prefersReducedMotion()) {
-            animate(
-              panel,
-              { opacity: [0, 1], y: [-6, 0] },
-              { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-            );
-          }
-        } else {
-          panel.hidden = true;
-        }
+        panel.setAttribute('data-open', nextOpen ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
       }
 
-      notifyLayoutChange();
+      // Refresh ScrollTrigger after the 400ms smooth height transition finishes
+      window.setTimeout(notifyLayoutChange, prefersReducedMotion() ? 20 : 420);
     });
   });
 

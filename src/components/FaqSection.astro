@@ -3,7 +3,7 @@ import Icon from '@/components/Icon.astro';
 import { FAQS } from '@/data/site';
 ---
 
-<!-- Preguntas Frecuentes (FAQ) — Olea Section 06 Asymmetric 2-Column Accordion -->
+<!-- Preguntas Frecuentes (FAQ) — Olea Section 06 Asymmetric 2-Column Smooth Accordion -->
 <section id="faq" class="w-full bg-surface-warm py-16 sm:py-24 lg:py-[120px]">
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -45,7 +45,7 @@ import { FAQS } from '@/data/site';
         </div>
       </div>
 
-      <!-- Right Accordion List (Permitted internal FAQ separators per User Rules) -->
+      <!-- Right Smooth Accordion List (Permitted internal FAQ separators per User Rules) -->
       <div class="lg:col-span-7" data-faq-group>
         {
           FAQS.map((item, idx) => {
@@ -64,32 +64,34 @@ import { FAQS } from '@/data/site';
                     data-faq-trigger
                     class="faq-trigger group w-full flex items-center justify-between gap-5 text-left bg-transparent border-0 p-0 cursor-pointer min-h-[48px]"
                   >
-                    <span class="faq-question font-heading text-[20px] sm:text-[24px] font-light leading-[1.3] tracking-[-0.01em] transition-colors">
+                    <span class="faq-question font-heading text-[20px] sm:text-[24px] font-light leading-[1.3] tracking-[-0.01em] transition-colors duration-300">
                       {item.question}
                     </span>
                     <span
-                      class="faq-toggle-icon inline-flex items-center justify-center w-11 h-11 rounded-full shrink-0 transition-colors"
+                      class="faq-toggle-icon relative inline-flex items-center justify-center w-11 h-11 rounded-full shrink-0 transition-colors duration-300"
                       aria-hidden="true"
                     >
-                      <span class="faq-icon-plus">
-                        <Icon name="plus" class="w-4 h-4" />
-                      </span>
-                      <span class="faq-icon-minus">
-                        <Icon name="minus" class="w-4 h-4" />
-                      </span>
+                      <span class="faq-bar-h absolute w-3.5 h-[1.5px] rounded-full bg-current transition-transform duration-300" />
+                      <span class="faq-bar-v absolute w-3.5 h-[1.5px] rounded-full bg-current transition-transform duration-300" />
                     </span>
                   </button>
                 </h3>
 
+                <!-- Smooth Grid-Rows Accordion Panel (zero abrupt jump on open & close) -->
                 <div
                   id={panelId}
                   data-faq-panel
-                  hidden={!isOpen}
-                  class="pt-3.5 pr-12"
+                  data-open={isOpen ? 'true' : 'false'}
+                  aria-hidden={isOpen ? 'false' : 'true'}
+                  class="faq-collapse grid"
                 >
-                  <p class="text-[15px] leading-[1.6] text-ink-secondary">
-                    {item.answer}
-                  </p>
+                  <div class="overflow-hidden">
+                    <div data-faq-inner class="pt-3.5 pr-12 pb-1">
+                      <p class="text-[15px] leading-[1.6] text-ink-secondary">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -120,10 +122,31 @@ import { FAQS } from '@/data/site';
     color: var(--color-ink-inverse);
   }
 
-  .faq-trigger[aria-expanded='false'] .faq-icon-minus {
-    display: none;
+  /* Smooth + to - morph via pure GPU transform */
+  .faq-trigger[aria-expanded='false'] .faq-bar-v {
+    transform: rotate(90deg);
   }
-  .faq-trigger[aria-expanded='true'] .faq-icon-plus {
-    display: none;
+  .faq-trigger[aria-expanded='true'] .faq-bar-v {
+    transform: rotate(0deg);
+  }
+
+  /* Smooth height & opacity transition on both open and close */
+  .faq-collapse {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 400ms var(--ease-editorial),
+      opacity 300ms var(--ease-editorial);
+  }
+  .faq-collapse[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-collapse [data-faq-inner] {
+    transform: translate3d(0, -6px, 0);
+    transition: transform 400ms var(--ease-editorial);
+  }
+  .faq-collapse[data-open='true'] [data-faq-inner] {
+    transform: translate3d(0, 0, 0);
   }
 </style>
