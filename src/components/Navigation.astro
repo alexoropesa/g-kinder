@@ -1,0 +1,102 @@
+---
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/data/site';
+
+const navLinks = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#programas', label: 'Programas' },
+  { href: '#enfoque', label: 'Enfoque' },
+  { href: '#instalaciones', label: 'Campus' },
+  { href: '#testimonios', label: 'Familias' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+
+<!-- Mobile Native App Shell Compact Header (< 768px) -->
+<header
+  class="flex md:hidden items-center justify-between h-14 px-4 shrink-0 bg-canvas/95 backdrop-blur-md z-40"
+  aria-label="Cabecera principal móvil"
+>
+  <a
+    href="#inicio"
+    class="inline-flex items-center gap-2.5 min-h-[44px] text-ink-primary focus-visible:rounded-lg"
+    aria-label={`${SITE.name} — Ir al inicio`}
+  >
+    <span
+      class="inline-flex items-center justify-center w-8 h-8 rounded-[10px] bg-accent-forest text-accent-lime"
+      aria-hidden="true"
+    >
+      <Icon name="leaf" class="w-4 h-4" />
+    </span>
+    <span class="font-heading text-[18px] font-medium tracking-[-0.015em]">
+      {SITE.name}
+    </span>
+  </a>
+
+  <a
+    href="#admisiones"
+    class="inline-flex items-center justify-center min-h-[40px] px-4 rounded-[10px] bg-accent-forest text-ink-inverse text-[13px] font-medium active:scale-[0.98] transition-transform"
+  >
+    Agendar tour
+  </a>
+</header>
+
+<!-- Desktop Floating Sticky Navigation (>= 768px) — Always transparent container, floating pills only -->
+<div class="hidden md:block fixed top-0 inset-x-0 z-40 pointer-events-none pt-5 px-6 lg:px-10">
+  <div
+    id="desktop-nav-shell"
+    class="max-w-[1440px] mx-auto flex items-center justify-between"
+  >
+    <a
+      href="#inicio"
+      class="pointer-events-auto nav-brand inline-flex items-center gap-2.5 min-h-[44px] px-3.5 py-1.5 rounded-[14px] bg-surface-obsidian/65 backdrop-blur-md text-ink-inverse shadow-nav-float transition-colors"
+      aria-label={`${SITE.name} — Ir al inicio`}
+    >
+      <span
+        class="nav-brand-mark inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/40 text-ink-inverse transition-colors"
+        aria-hidden="true"
+      >
+        <Icon name="leaf" class="w-4 h-4" />
+      </span>
+      <span class="font-heading text-[19px] font-normal tracking-[-0.015em]">
+        {SITE.name}
+      </span>
+    </a>
+
+    <nav
+      aria-label="Navegación principal"
+      class="pointer-events-auto nav-pill flex items-center gap-1 lg:gap-2 p-1.5 pl-4 rounded-[14px] bg-surface-obsidian/65 backdrop-blur-md shadow-nav-float transition-colors"
+    >
+      <ul class="flex items-center gap-1 lg:gap-2 m-0 p-0 list-none">
+        {
+          navLinks.map((item, idx) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link
+                data-active={idx === 0 ? 'true' : 'false'}
+                class="nav-link inline-flex items-center px-3 py-2 rounded-[10px] text-[14px] font-normal text-ink-inverse/90 hover:text-ink-inverse transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        href="#admisiones"
+        class="nav-cta ml-2 inline-flex items-center justify-center min-h-[40px] px-4 rounded-[10px] bg-canvas text-ink-primary text-[14px] font-medium hover:bg-surface-warm transition-colors"
+      >
+        Agendar tour
+      </a>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .nav-link[data-active='true'] {
+    color: var(--color-accent-lime);
+    font-weight: 500;
+  }
+</style>

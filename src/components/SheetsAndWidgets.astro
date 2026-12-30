@@ -1,0 +1,164 @@
+---
+import Icon from '@/components/Icon.astro';
+import { SITE, WHATSAPP_URL } from '@/data/site';
+---
+
+<!-- FR-02: Floating WhatsApp Quick Contact Widget -->
+<a
+  href={WHATSAPP_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-motion-whatsapp
+  aria-label="Iniciar chat por WhatsApp con el departamento de admisiones de Luma Kinder"
+  class="fixed bottom-[84px] right-4 md:bottom-6 md:right-6 z-40 group inline-flex items-center gap-3 min-h-[56px] min-w-[56px] px-4 md:pr-5 rounded-full bg-accent-forest text-ink-inverse shadow-floating hover:bg-accent-forest-hover active:scale-[0.97] transition-all"
+>
+  <span class="relative inline-flex items-center justify-center" aria-hidden="true">
+    <Icon name="message-circle" class="w-6 h-6 text-accent-lime" />
+    <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-accent-lime ring-2 ring-accent-forest"></span>
+  </span>
+  <span class="hidden md:inline text-[14px] font-medium tracking-[-0.01em]">
+    WhatsApp Admisiones
+  </span>
+</a>
+
+<!-- Accessible Modal / Mobile Bottom Sheet: Folleto de Programas -->
+<div
+  id="brochure-sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="brochure-sheet-title"
+  hidden
+  class="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6"
+>
+  <div class="sheet-backdrop fixed inset-0" data-close-sheet></div>
+
+  <div
+    class="sheet-panel relative z-10 w-full md:max-w-[500px] bg-canvas rounded-t-[24px] md:rounded-[24px] p-6 sm:p-8 pb-[calc(1.75rem+env(safe-area-inset-bottom))] md:pb-8 max-h-[85dvh] overflow-y-auto shadow-floating"
+  >
+    <!-- Mobile drag indicator -->
+    <div class="md:hidden w-10 h-1 rounded-full bg-border-hairline mx-auto mb-5" aria-hidden="true"></div>
+
+    <div class="flex items-start justify-between gap-4">
+      <div class="inline-flex items-center justify-center w-11 h-11 rounded-[12px] bg-accent-lime-soft text-accent-forest" aria-hidden="true">
+        <Icon name="book-open" class="w-5 h-5" />
+      </div>
+      <button
+        type="button"
+        data-close-sheet
+        aria-label="Cerrar ventana del folleto"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-warm text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer"
+      >
+        <Icon name="x" class="w-5 h-5" />
+      </button>
+    </div>
+
+    <div class="mt-5 flex flex-col gap-3">
+      <h3
+        id="brochure-sheet-title"
+        class="font-heading text-[28px] sm:text-[32px] font-light leading-[1.15] tracking-[-0.02em] text-ink-primary"
+      >
+        Folleto de Programas 2026–2027
+      </h3>
+      <p class="text-[15px] leading-[1.55] text-ink-secondary">
+        Consulta horarios completos, objetivos por edad, menú orgánico semanal y calendario de admisiones en un resumen claro para tu familia.
+      </p>
+    </div>
+
+    <ul class="mt-6 flex flex-col gap-3 p-0 list-none text-[14px] text-ink-primary">
+      <li class="flex items-center gap-2.5">
+        <Icon name="check" class="w-4 h-4 text-accent-forest shrink-0" />
+        <span>Pre-Kinder, Kindergarten y Talleres Vespertinos</span>
+      </li>
+      <li class="flex items-center gap-2.5">
+        <Icon name="check" class="w-4 h-4 text-accent-forest shrink-0" />
+        <span>Guía de adaptación y protocolos de seguridad</span>
+      </li>
+      <li class="flex items-center gap-2.5">
+        <Icon name="check" class="w-4 h-4 text-accent-forest shrink-0" />
+        <span>Formato ligero listo para guardar o imprimir</span>
+      </li>
+    </ul>
+
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a
+        href="/folleto-luma-kinder.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-split btn-split-forest flex-1"
+      >
+        <span>Abrir y guardar folleto</span>
+        <span class="btn-split-icon" aria-hidden="true">
+          <Icon name="download" class="w-4 h-4" />
+        </span>
+      </a>
+      <a
+        href="#admisiones"
+        data-close-sheet
+        class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[12px] bg-surface-warm text-ink-primary text-[14px] font-medium hover:bg-surface-muted transition-colors"
+      >
+        Agendar visita
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Accessible Modal / Mobile Bottom Sheet: Aviso de Privacidad (NFR-03 GDPR) -->
+<div
+  id="privacy-sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="privacy-sheet-title"
+  hidden
+  class="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6"
+>
+  <div class="sheet-backdrop fixed inset-0" data-close-sheet></div>
+
+  <div
+    class="sheet-panel relative z-10 w-full md:max-w-[540px] bg-canvas rounded-t-[24px] md:rounded-[24px] p-6 sm:p-8 pb-[calc(1.75rem+env(safe-area-inset-bottom))] md:pb-8 max-h-[85dvh] overflow-y-auto shadow-floating"
+  >
+    <div class="md:hidden w-10 h-1 rounded-full bg-border-hairline mx-auto mb-5" aria-hidden="true"></div>
+
+    <div class="flex items-start justify-between gap-4">
+      <div class="inline-flex items-center justify-center w-11 h-11 rounded-[12px] bg-surface-warm text-accent-forest border border-border-hairline" aria-hidden="true">
+        <Icon name="shield-check" class="w-5 h-5" />
+      </div>
+      <button
+        type="button"
+        data-close-sheet
+        aria-label="Cerrar aviso de privacidad"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-warm text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer"
+      >
+        <Icon name="x" class="w-5 h-5" />
+      </button>
+    </div>
+
+    <h3
+      id="privacy-sheet-title"
+      class="mt-5 font-heading text-[26px] sm:text-[30px] font-light leading-[1.18] tracking-[-0.015em] text-ink-primary"
+    >
+      Privacidad de Menores y Tutores
+    </h3>
+
+    <div class="mt-4 flex flex-col gap-3.5 text-[14px] leading-[1.6] text-ink-secondary">
+      <p>
+        <strong class="font-medium text-ink-primary">Finalidad exclusiva:</strong> {SITE.name} recaba el nombre del tutor, teléfono, correo, edad aproximada del menor y fecha de visita únicamente para coordinar tours escolares y resolver consultas de admisión.
+      </p>
+      <p>
+        <strong class="font-medium text-ink-primary">Protección reforzada de menores:</strong> No solicitamos datos sensibles ni fotografías en este formulario, y jamás compartimos ni vendemos información familiar a terceros.
+      </p>
+      <p>
+        <strong class="font-medium text-ink-primary">Derechos de acceso y eliminación (GDPR / ARCO):</strong> Puedes solicitar la corrección o supresión inmediata de tus datos escribiendo a <a href={`mailto:${SITE.email}`} class="underline text-accent-forest">{SITE.email}</a>.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <button
+        type="button"
+        data-close-sheet
+        class="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 rounded-[12px] bg-accent-forest text-ink-inverse text-[14px] font-medium hover:bg-accent-forest-hover transition-colors cursor-pointer"
+      >
+        Entendido
+      </button>
+    </div>
+  </div>
+</div>

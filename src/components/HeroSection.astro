@@ -1,0 +1,73 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import heroImage from '@/assets/images/hero-kinder.jpg';
+---
+
+<section
+  id="inicio"
+  aria-label="Bienvenida a Luma Kinder"
+  class="surface-hero relative w-full min-h-[calc(100dvh-124px)] md:min-h-[100svh] max-h-[960px] flex items-end overflow-hidden bg-surface-obsidian"
+>
+  <!-- Luminous Full-Bleed Hero Photograph (LCP priority, AVIF/WebP, zero CLS, GSAP scrub parallax) -->
+  <div data-gsap-hero-media class="absolute inset-0 w-full h-full will-change-transform">
+    <Picture
+      src={heroImage}
+      alt="Maestra acompañando a dos niños pequeños construyendo con bloques de madera en aula Montessori con luz natural"
+      formats={['avif', 'webp']}
+      widths={[640, 1024, 1440, 1920]}
+      sizes="100vw"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="w-full h-full object-cover object-[68%_center] md:object-center"
+    />
+  </div>
+
+  <!-- Localized bottom-left contrast feather (<= 35% frame coverage; keeps faces & scene luminous) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[35%] md:hidden"
+    style="background: linear-gradient(to top, rgba(20, 23, 20, 0.8) 0%, rgba(20, 23, 20, 0.44) 60%, rgba(20, 23, 20, 0) 100%);"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none hidden md:block absolute inset-0"
+    style="background: radial-gradient(ellipse 70% 60% at 14% 94%, rgba(20, 23, 20, 0.74) 0%, rgba(20, 23, 20, 0.36) 50%, rgba(20, 23, 20, 0) 78%);"
+  >
+  </div>
+
+  <!-- Strictly 3 elements anchored bottom-left with Law of Proximity: tight reading group (16px) -> generous breathing gap (32-36px) -> primary CTA -->
+  <div
+    data-gsap-hero-content
+    class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pb-10 sm:pb-14 lg:pb-16 pt-28 md:pt-36 will-change-transform"
+  >
+    <div class="max-w-[580px] flex flex-col items-start">
+      <div class="flex flex-col gap-4">
+        <h1
+          style="--hero-delay: 40ms;"
+          class="hero-enter font-heading text-[38px] sm:text-[52px] lg:text-[64px] font-light leading-[1.06] tracking-[-0.025em] text-ink-inverse"
+        >
+          Infancia curiosa, futuro con raíces.
+        </h1>
+
+        <p
+          style="--hero-delay: 140ms;"
+          class="hero-enter max-w-[440px] text-[15px] sm:text-[17px] leading-[1.55] text-ink-inverse/90"
+        >
+          Educación preescolar bilingüe y sensorial diseñada para respetar el ritmo natural de tu hijo.
+        </p>
+      </div>
+
+      <div style="--hero-delay: 240ms;" class="hero-enter mt-8 sm:mt-9">
+        <a href="#admisiones" class="btn-split btn-split-light">
+          <span>Agendar tour escolar</span>
+          <span class="btn-split-icon" aria-hidden="true">
+            <Icon name="arrow-right" class="w-4 h-4" />
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import { FACILITIES_STEPS } from '@/data/site';
+import campusImg from '@/assets/images/instalaciones-01-campus.jpg';
+import aulasImg from '@/assets/images/bento-sensory-room.jpg';
+import cocinaImg from '@/assets/images/program-activities.jpg';
+import direccionBgImg from '@/assets/images/facilities-campus.jpg';
+import directorAvatarImg from '@/assets/images/director-portrait.jpg';
+
+const stepImages = {
+  campus: campusImg,
+  aulas: aulasImg,
+  cocina: cocinaImg,
+  direccion: direccionBgImg,
+};
+---
+
+<!-- Instalaciones y Seguridad — Sticky Full-Bleed 4-Step Scroll Showcase (Auria .framer-m7fi44 structure + DESIGN.md visual tokens) -->
+<section
+  id="instalaciones"
+  aria-label="Instalaciones, seguridad y dirección del campus"
+  data-instalaciones-runway
+  class="surface-hero relative w-full h-[300dvh] md:h-[340vh] bg-surface-obsidian"
+>
+  <!-- Sticky Full-Viewport Stage (works natively on Desktop window & Mobile #app-scroll) -->
+  <div class="sticky top-0 w-full h-[calc(100dvh-124px)] md:h-[100svh] overflow-hidden bg-surface-obsidian">
+    <!-- 4 Stacked Full-Bleed Luminous Backgrounds (Motion crossfade + subtle scale) -->
+    <div class="absolute inset-0">
+      {
+        FACILITIES_STEPS.map((step, idx) => (
+          <div
+            data-instalaciones-bg={idx}
+            data-active={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'instalaciones-bg absolute inset-0 w-full h-full will-change-[opacity,transform]',
+              idx === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none',
+            ]}
+          >
+            <Picture
+              src={stepImages[step.imageKey]}
+              alt={step.imageAlt}
+              formats={['avif', 'webp']}
+              widths={[640, 1024, 1440, 1920]}
+              sizes="100vw"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-[72%_center] md:object-center"
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Localized left & bottom-left atmospheric contrast feather (<= 35% visual weight; keeps subjects bright) -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0"
+      style="background: radial-gradient(ellipse 68% 72% at 14% 78%, rgba(20, 23, 20, 0.72) 0%, rgba(20, 23, 20, 0.34) 48%, rgba(20, 23, 20, 0.06) 82%);"
+    >
+    </div>
+
+    <!-- Inner Content Container strictly constrained to 1440px -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-10 xl:px-16 pt-20 md:pt-28 pb-8 sm:pb-12 lg:pb-14 flex flex-col justify-end">
+      <!-- Bottom Editorial Copy + Centered/Left Single CTA (Law of Proximity) -->
+      <div class="flex flex-col gap-8">
+        <div class="relative max-w-[660px]">
+          {
+            FACILITIES_STEPS.map((step, idx) => (
+              <div
+                data-instalaciones-copy={idx}
+                hidden={idx !== 0}
+                class="flex flex-col gap-3.5"
+              >
+                <h2 class="font-heading text-[32px] sm:text-[46px] lg:text-[54px] font-light leading-[1.06] tracking-[-0.025em] text-ink-inverse">
+                  {step.title}
+                </h2>
+                <p class="max-w-[520px] text-[15px] sm:text-[17px] leading-[1.55] text-ink-inverse/90">
+                  {step.description}
+                </p>
+                {step.imageKey === 'direccion' && (
+                  <div class="mt-1 flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/30">
+                      <Picture
+                        src={directorAvatarImg}
+                        alt="Mtra. Sofía Valdés, Directora Pedagógica"
+                        formats={['avif', 'webp']}
+                        widths={[96, 160]}
+                        sizes="48px"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="text-[14px] font-medium text-ink-inverse">Mtra. Sofía Valdés</span>
+                      <span class="text-[12px] text-ink-inverse/70">Directora Pedagógica · 16 años</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Single Clean Primary CTA anchored cleanly at bottom center on desktop, bottom-left on mobile -->
+        <div class="flex justify-start md:justify-center">
+          <a href="#admisiones" class="btn-split btn-split-light">
+            <span>Agendar tour escolar</span>
+            <span class="btn-split-icon" aria-hidden="true">
+              <Icon name="arrow-right" class="w-4 h-4" />
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

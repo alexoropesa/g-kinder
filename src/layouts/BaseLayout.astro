@@ -1,0 +1,132 @@
+---
+import '@fontsource/dm-sans/300.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@/styles/global.css';
+
+import Navigation from '@/components/Navigation.astro';
+import MobileTabBar from '@/components/MobileTabBar.astro';
+import SheetsAndWidgets from '@/components/SheetsAndWidgets.astro';
+import { SITE, FAQS } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${SITE.name} — Educación Preescolar Bilingüe y Sensorial`,
+  description = 'Programas de Pre-Kinder, Kindergarten y talleres vespertinos con pedagogía Montessori, grupos reducidos 1:6 y entorno seguro. Agenda tu tour escolar.',
+  ogImage = '/og-luma-kinder.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, SITE.url).href;
+const ogImageURL = new URL(ogImage, SITE.url).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Preschool',
+    name: SITE.name,
+    description,
+    url: SITE.url,
+    telephone: SITE.phoneDisplay,
+    email: SITE.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Av. Parque Lira 248, Col. San Miguel Chapultepec',
+      addressLocality: 'Ciudad de México',
+      addressCountry: 'MX',
+    },
+    openingHours: 'Mo-Fr 07:30-17:30',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '186',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: 'es-MX',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2D3B2E" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body>
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-[10px] focus:bg-accent-forest focus:text-ink-inverse"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <div class="mobile-app-shell">
+      <Navigation />
+
+      <main id="app-scroll" class="mobile-app-scroll flex-1">
+        <div id="contenido-principal">
+          <slot />
+        </div>
+      </main>
+
+      <MobileTabBar />
+    </div>
+
+    <SheetsAndWidgets />
+
+    <!-- Dual Motion Engine: GSAP+ScrollTrigger+Lenis (scroll) & Motion (UI/gestures) -->
+    <script>
+      import '@/scripts/main';
+    </script>
+  </body>
+</html>

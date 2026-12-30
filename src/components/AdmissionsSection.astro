@@ -1,0 +1,220 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import admissionsImg from '@/assets/images/program-kinder.jpg';
+---
+
+<!-- FR-01 & NFR-03: Formulario de Admisiones / Tour Escolar con estructura visual -->
+<section id="admisiones" class="w-full bg-canvas py-16 sm:py-24 lg:py-[120px]">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <!-- Left Editorial Copy + Classroom Invitation Photograph -->
+      <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+        <div class="flex flex-col gap-4">
+          <h2 class="font-heading text-[30px] sm:text-[44px] lg:text-[52px] font-light leading-[1.08] tracking-[-0.02em] text-ink-primary">
+            Agenda tu tour escolar.
+          </h2>
+          <p class="max-w-[420px] text-[16px] leading-[1.55] text-ink-secondary">
+            Conoce las aulas en vivo durante 45 minutos junto a nuestra dirección pedagógica y resuelve todas tus dudas.
+          </p>
+        </div>
+
+        <div
+          data-gsap-admissions-media
+          class="flex-1 rounded-[24px] overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[320px] bg-surface-warm will-change-[clip-path]"
+        >
+          <Picture
+            src={admissionsImg}
+            alt="Guía pedagógica acompañando a niños pequeños durante una exploración botánica en aula luminosa"
+            formats={['avif', 'webp']}
+            widths={[480, 768]}
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- Right Single-Layer Warm Form Surface (FR-01 + NFR-03) -->
+      <div data-gsap-form-card class="lg:col-span-7 rounded-[24px] bg-surface-warm p-6 sm:p-10 flex flex-col justify-center">
+        <form id="admissions-form" novalidate class="flex flex-col gap-6">
+          <!-- Fields Group (consistent 20px field rhythm) -->
+          <div class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Nombre del padre/madre -->
+              <div class="flex flex-col gap-2">
+                <label for="parentName" class="text-[13px] font-medium text-ink-primary">
+                  Nombre del padre o madre
+                </label>
+                <input
+                  id="parentName"
+                  name="parentName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Ej. María Fernanda López"
+                  class="w-full h-12 px-4 rounded-[12px] bg-canvas border border-border-hairline text-[15px] text-ink-primary placeholder:text-ink-muted"
+                />
+                <p data-error-for="parentName" class="text-[13px] text-accent-coral-text hidden"></p>
+              </div>
+
+              <!-- Teléfono -->
+              <div class="flex flex-col gap-2">
+                <label for="phone" class="text-[13px] font-medium text-ink-primary">
+                  Teléfono / WhatsApp
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="Ej. +52 55 1234 5678"
+                  class="w-full h-12 px-4 rounded-[12px] bg-canvas border border-border-hairline text-[15px] text-ink-primary placeholder:text-ink-muted"
+                />
+                <p data-error-for="phone" class="text-[13px] text-accent-coral-text hidden"></p>
+              </div>
+            </div>
+
+            <!-- Correo electrónico -->
+            <div class="flex flex-col gap-2">
+              <label for="email" class="text-[13px] font-medium text-ink-primary">
+                Correo electrónico
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="tu.correo@ejemplo.com"
+                class="w-full h-12 px-4 rounded-[12px] bg-canvas border border-border-hairline text-[15px] text-ink-primary placeholder:text-ink-muted"
+              />
+              <p data-error-for="email" class="text-[13px] text-accent-coral-text hidden"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Edad del niño/a -->
+              <div class="flex flex-col gap-2">
+                <label for="childAge" class="text-[13px] font-medium text-ink-primary">
+                  Edad del niño o niña
+                </label>
+                <select
+                  id="childAge"
+                  name="childAge"
+                  required
+                  class="w-full h-12 px-4 rounded-[12px] bg-canvas border border-border-hairline text-[15px] text-ink-primary"
+                >
+                  <option value="">Selecciona una edad</option>
+                  <option value="2 años">2 años (Pre-Kinder)</option>
+                  <option value="3 años">3 años (Pre-Kinder)</option>
+                  <option value="4 años">4 años (Kindergarten)</option>
+                  <option value="5 años">5 años (Kindergarten)</option>
+                </select>
+                <p data-error-for="childAge" class="text-[13px] text-accent-coral-text hidden"></p>
+              </div>
+
+              <!-- Fecha preferida para la visita -->
+              <div class="flex flex-col gap-2">
+                <label for="visitDate" class="text-[13px] font-medium text-ink-primary">
+                  Fecha preferida para la visita
+                </label>
+                <input
+                  id="visitDate"
+                  name="visitDate"
+                  type="date"
+                  required
+                  class="w-full h-12 px-4 rounded-[12px] bg-canvas border border-border-hairline text-[15px] text-ink-primary tabular-nums"
+                />
+                <p data-error-for="visitDate" class="text-[13px] text-accent-coral-text hidden"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- NFR-03: Casilla obligatoria GDPR / Privacidad de menores y tutores -->
+          <div class="flex flex-col gap-1.5">
+            <label class="flex items-start gap-3 cursor-pointer min-h-[44px]">
+              <input
+                id="privacyConsent"
+                name="privacyConsent"
+                type="checkbox"
+                required
+                class="mt-1 w-5 h-5 rounded-[6px] border border-border-hairline accent-accent-forest shrink-0 cursor-pointer"
+              />
+              <span class="text-[13px] leading-[1.55] text-ink-secondary">
+                Acepto la{' '}
+                <button
+                  type="button"
+                  data-open-sheet="privacy-sheet"
+                  class="text-accent-forest font-medium underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer text-[13px]"
+                >
+                  política de privacidad y tratamiento de datos de menores y tutores
+                </button>{' '}
+                para coordinar mi visita escolar.
+              </span>
+            </label>
+            <p data-error-for="privacyConsent" class="text-[13px] text-accent-coral-text hidden"></p>
+          </div>
+
+          <!-- Global Form Feedback Banner -->
+          <div
+            id="admissions-alert"
+            role="alert"
+            hidden
+            class="rounded-[12px] bg-accent-coral-soft px-4 py-3 text-[14px] text-accent-coral-text"
+          >
+          </div>
+
+          <!-- Submit Button (clear 32px breathing room from consent/inputs) -->
+          <div class="pt-2">
+            <button
+              id="admissions-submit"
+              type="submit"
+              class="btn-split btn-split-forest w-full sm:w-auto"
+            >
+              <span data-submit-label>Agendar visita guiada</span>
+              <span class="btn-split-icon" aria-hidden="true">
+                <Icon name="arrow-right" class="w-4 h-4" />
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Success Confirmation State -->
+        <div
+          id="admissions-success"
+          role="status"
+          aria-live="polite"
+          hidden
+          class="rounded-[20px] bg-accent-lime-soft p-6 sm:p-8 flex flex-col items-start gap-6"
+        >
+          <div class="flex flex-col gap-3">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-[12px] bg-accent-forest text-accent-lime">
+              <Icon name="check-circle" class="w-5 h-5" />
+            </div>
+            <h3 class="font-heading text-[26px] font-light leading-[1.2] text-ink-primary">
+              Tu visita escolar quedó registrada
+            </h3>
+            <p id="admissions-success-copy" class="text-[15px] leading-[1.55] text-ink-primary/80">
+              Confirmaremos tu horario por correo y WhatsApp en menos de 2 horas hábiles.
+            </p>
+            <p class="text-[13px] font-medium text-accent-forest tabular-nums">
+              Folio de seguimiento: <span id="admissions-ref-id">—</span>
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              id="admissions-reset"
+              class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[12px] bg-canvas text-ink-primary text-[14px] font-medium hover:bg-surface-muted transition-colors cursor-pointer border-0"
+            >
+              Registrar otra solicitud
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

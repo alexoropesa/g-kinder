@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
+
+  --color-canvas: var(--color-canvas);
+  --color-surface-warm: var(--color-surface-warm);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-dark: var(--color-surface-dark);
+  --color-surface-obsidian: var(--color-surface-obsidian);
+
+  --color-ink-primary: var(--color-ink-primary);
+  --color-ink-secondary: var(--color-ink-secondary);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-inverse: var(--color-ink-inverse);
+
+  --color-accent-forest: var(--color-accent-forest);
+  --color-accent-forest-hover: var(--color-accent-forest-hover);
+  --color-accent-lime: var(--color-accent-lime);
+  --color-accent-lime-soft: var(--color-accent-lime-soft);
+  --color-accent-amber: var(--color-accent-amber);
+  --color-accent-coral: var(--color-accent-coral);
+  --color-accent-coral-soft: var(--color-accent-coral-soft);
+  --color-accent-coral-text: var(--color-accent-coral-text);
+  --color-border-hairline: var(--color-border-hairline);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-nav-float: var(--shadow-nav-float);
+  --shadow-tabbar: var(--shadow-tabbar);
+  --shadow-floating: var(--shadow-floating);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-forest);
+    outline-offset: 2px;
+  }
+
+  .surface-dark :focus-visible,
+  .surface-hero :focus-visible {
+    outline-color: var(--color-accent-lime);
+  }
+}
+
+/* Tabular metrics for KPIs and schedules */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Olea signature split-arrow CTA button */
+.btn-split {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 48px;
+  padding: 5px 5px 5px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+  cursor: pointer;
+}
+
+.btn-split:active {
+  transform: scale(0.98);
+}
+
+.btn-split-forest {
+  background-color: var(--color-accent-forest);
+  color: var(--color-ink-inverse);
+}
+
+.btn-split-forest:hover {
+  background-color: var(--color-accent-forest-hover);
+}
+
+.btn-split-forest .btn-split-icon {
+  background-color: var(--color-canvas);
+  color: var(--color-accent-forest);
+}
+
+.btn-split-light {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-primary);
+}
+
+.btn-split-light:hover {
+  background-color: var(--color-surface-warm);
+}
+
+.btn-split-light .btn-split-icon {
+  background-color: var(--color-accent-forest);
+  color: var(--color-ink-inverse);
+}
+
+.btn-split-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.btn-split:hover .btn-split-icon svg {
+  transform: translateX(2px);
+}
+
+.btn-split-icon svg {
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+/* Mobile native app shell: locked viewport + single internal scroller */
+@media (max-width: 767px) {
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .mobile-app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .mobile-app-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Expanding methodology panels */
+.method-panel {
+  transition: flex-grow var(--duration-slow) var(--ease-editorial),
+    background-color var(--duration-base) var(--ease-editorial);
+}
+
+/* Dialog / Bottom sheet transitions */
+.sheet-backdrop {
+  background-color: rgba(20, 23, 20, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity var(--duration-base) var(--ease-editorial);
+}
+
+.sheet-panel {
+  transition: transform var(--duration-base) var(--ease-editorial),
+    opacity var(--duration-base) var(--ease-editorial);
+}
+
+/* First-paint Hero opening choreography (runs immediately from CSS — zero post-load JS jump) */
+@keyframes luma-hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: luma-hero-enter 0.68s var(--ease-editorial) var(--hero-delay, 0ms) both;
+}
+
+/* Continuous editorial marquee (GPU transform-only, lateral mask fade, pause on hover) */
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  will-change: transform;
+  animation: luma-marquee 28s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes luma-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes luma-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Infinite Testimonial Carousel — Dual Opposite Rows (GPU translate3d, pause on hover) */
+.testimonial-marquee-track,
+.testimonial-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  will-change: transform;
+}
+
+.testimonial-marquee-track {
+  animation: luma-marquee 44s linear infinite;
+}
+
+.testimonial-marquee-track-reverse {
+  animation: luma-marquee-reverse 48s linear infinite;
+}
+
+.testimonial-row:hover .testimonial-marquee-track,
+.testimonial-row:focus-within .testimonial-marquee-track,
+.testimonial-row:hover .testimonial-marquee-track-reverse,
+.testimonial-row:focus-within .testimonial-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Lenis desktop compatibility */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .testimonial-marquee-track,
+  .testimonial-marquee-track-reverse {
+    animation: none;
+  }
+  .testimonial-reduced-scroll {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

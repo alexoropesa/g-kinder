@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Luma Kinder — Design Tokens (Fuente Única de Verdad: DESIGN.md)
+   Extraído de olea-wellness.framer.website + Whitelist Tipográfica Global
+   ========================================================================== */
+
+:root {
+  /* Surfaces & Backgrounds */
+  --color-canvas: #ffffff;
+  --color-surface-warm: #f3f2ee;
+  --color-surface-muted: #ecebe6;
+  --color-surface-dark: #26322a;
+  --color-surface-obsidian: #141714;
+
+  /* Text & Ink Hierarchy */
+  --color-ink-primary: #1c1f1a;
+  --color-ink-secondary: #6b6e68;
+  --color-ink-muted: #a3a59f;
+  --color-ink-inverse: #ffffff;
+  --color-ink-inverse-muted: rgba(255, 255, 255, 0.74);
+
+  /* Brand Accents & Semantic States */
+  --color-accent-forest: #2d3b2e;
+  --color-accent-forest-hover: #222e23;
+  --color-accent-lime: #cee29b;
+  --color-accent-lime-soft: #e8efd0;
+  --color-accent-amber: #f2a33a;
+  --color-accent-coral: #d9604f;
+  --color-accent-coral-soft: #f9e1dc;
+  --color-accent-coral-text: #9e3426;
+  --color-border-hairline: #e3e2dd;
+
+  /* Typography */
+  --font-heading: 'DM Sans', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows (only for floating layers) */
+  --shadow-nav-float: 0 8px 30px rgba(28, 31, 26, 0.08);
+  --shadow-tabbar: 0 -4px 20px rgba(28, 31, 26, 0.06);
+  --shadow-floating: 0 12px 32px rgba(20, 23, 20, 0.16);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+}

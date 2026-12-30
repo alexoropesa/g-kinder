@@ -1,0 +1,193 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import { PROGRAMS } from '@/data/site';
+import prekinderImg from '@/assets/images/program-prekinder.jpg';
+import kinderImg from '@/assets/images/program-kinder.jpg';
+import activitiesImg from '@/assets/images/program-activities.jpg';
+
+const programImages = {
+  prekinder: prekinderImg,
+  kinder: kinderImg,
+  activities: activitiesImg,
+};
+---
+
+<!-- FR-03: Selector Interactivo de Programas (Pre-Kinder, Kindergarten, Actividades) -->
+<section id="programas" class="w-full bg-surface-warm py-16 sm:py-24 lg:py-[120px]">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+    <!-- Asymmetric Header Row + Interactive Tab Selector -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <h2 class="max-w-[540px] font-heading text-[30px] sm:text-[44px] lg:text-[52px] font-light leading-[1.08] tracking-[-0.02em] text-ink-primary">
+        Programas pensados para cada etapa.
+      </h2>
+
+      <div
+        role="tablist"
+        aria-label="Niveles educativos de Luma Kinder"
+        data-program-tablist
+        class="relative inline-flex flex-wrap gap-1.5 p-1.5 rounded-[16px] bg-canvas"
+      >
+        <!-- Physical GPU clip-path sliding indicator driven by Motion -->
+        <div
+          id="program-tab-indicator"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-accent-forest will-change-[clip-path]"
+        >
+        </div>
+
+        {
+          PROGRAMS.map((program, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${program.id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${program.id}`}
+              data-program-tab={program.id}
+              class="program-tab relative z-10 inline-flex items-center justify-center min-h-[48px] px-5 rounded-[12px] text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0"
+            >
+              {program.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Interactive Tab Panels (zero reload) -->
+    <div class="mt-10 lg:mt-14">
+      {
+        PROGRAMS.map((program, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${program.id}`}
+            aria-labelledby={`tab-${program.id}`}
+            data-program-panel={program.id}
+            hidden={index !== 0}
+            class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
+          >
+            <!-- Left Visual Column -->
+            <div class="lg:col-span-6 flex flex-col gap-6">
+              <div
+                data-gsap-program-media={index === 0 ? '' : undefined}
+                class="rounded-[24px] overflow-hidden aspect-[4/3] bg-surface-muted"
+              >
+                <Picture
+                  src={programImages[program.imageKey]}
+                  alt={program.imageAlt}
+                  formats={['avif', 'webp']}
+                  widths={[540, 820]}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Clean Typographic Metadata Strip -->
+              <dl class="grid grid-cols-3 gap-4 px-1">
+                <div class="flex flex-col gap-1">
+                  <dt class="text-[12px] uppercase tracking-[0.06em] text-ink-secondary">
+                    Edad
+                  </dt>
+                  <dd class="text-[15px] font-medium text-ink-primary">
+                    {program.ageRange}
+                  </dd>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <dt class="text-[12px] uppercase tracking-[0.06em] text-ink-secondary">
+                    Horario
+                  </dt>
+                  <dd class="text-[15px] font-medium text-ink-primary tabular-nums">
+                    {program.schedule}
+                  </dd>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <dt class="text-[12px] uppercase tracking-[0.06em] text-ink-secondary">
+                    Grupo
+                  </dt>
+                  <dd class="text-[15px] font-medium text-ink-primary">
+                    {program.groupSize}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Right Editorial Details Surface: clear proximity tiers -->
+            <div
+              data-gsap-program-card={index === 0 ? '' : undefined}
+              class="lg:col-span-6 rounded-[24px] bg-canvas p-7 sm:p-10 flex flex-col justify-between gap-10"
+            >
+              <div data-motion-program-content class="flex flex-col gap-8">
+                <!-- Reading Header Group (14px internal gap) -->
+                <div class="flex flex-col gap-3.5">
+                  <h3 class="font-heading text-[26px] sm:text-[34px] font-light leading-[1.15] tracking-[-0.015em] text-ink-primary">
+                    {program.title}
+                  </h3>
+                  <p class="text-[16px] leading-[1.55] text-ink-secondary">
+                    {program.description}
+                  </p>
+                </div>
+
+                <!-- Educational Objectives (3 concise bullets, 12px internal gap) -->
+                <ul class="flex flex-col gap-3 p-0 list-none">
+                  {program.objectives.map((objective) => (
+                    <li class="flex items-center gap-3 text-[15px] text-ink-primary">
+                      <span
+                        class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent-lime-soft text-accent-forest shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Icon name="check" class="w-3.5 h-3.5" />
+                      </span>
+                      <span>{objective}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <!-- Daily Routine Highlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  {program.routine.map((slot) => (
+                    <div class="flex flex-col gap-1">
+                      <p class="text-[13px] font-medium text-accent-forest tabular-nums">
+                        {slot.time}
+                      </p>
+                      <p class="text-[14px] leading-[1.45] text-ink-secondary">
+                        {slot.activity}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Single Clear Section Action (distinct 40px gap from content above) -->
+              <div>
+                <button
+                  type="button"
+                  data-open-sheet="brochure-sheet"
+                  class="btn-split btn-split-forest"
+                >
+                  <span>Descargar folleto</span>
+                  <span class="btn-split-icon" aria-hidden="true">
+                    <Icon name="download" class="w-4 h-4" />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .program-tab[aria-selected='true'] {
+    color: var(--color-ink-inverse);
+  }
+  .program-tab[aria-selected='false'] {
+    color: var(--color-ink-primary);
+  }
+  .program-tab[aria-selected='false']:hover {
+    color: var(--color-accent-forest);
+  }
+</style>

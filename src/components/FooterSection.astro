@@ -1,0 +1,130 @@
+---
+import Icon from '@/components/Icon.astro';
+import { SITE, WHATSAPP_URL } from '@/data/site';
+
+const exploreLinks = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#confianza', label: 'Nuestro impacto' },
+  { href: '#programas', label: 'Programas' },
+  { href: '#enfoque', label: 'Metodología' },
+  { href: '#instalaciones', label: 'Instalaciones' },
+  { href: '#testimonios', label: 'Familias' },
+  { href: '#faq', label: 'Preguntas frecuentes' },
+];
+---
+
+<footer class="w-full bg-surface-warm pt-20 pb-10 md:pt-24 md:pb-12">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+    <!-- Top 4-column Olea Editorial Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <!-- Brand & Brochure CTA: Reading Group (14px) -> CTA Action (28px) -->
+      <div data-gsap-footer-col class="lg:col-span-4 flex flex-col items-start gap-7">
+        <div class="flex flex-col gap-3.5">
+          <a
+            href="#inicio"
+            class="inline-flex items-center gap-2.5 text-ink-primary"
+            aria-label={`${SITE.name} — Volver arriba`}
+          >
+            <span
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-accent-forest text-accent-forest"
+              aria-hidden="true"
+            >
+              <Icon name="leaf" class="w-4 h-4" />
+            </span>
+            <span class="font-heading text-[20px] font-normal tracking-[-0.015em]">
+              {SITE.name}
+            </span>
+          </a>
+
+          <p class="max-w-xs text-[14px] leading-[1.6] text-ink-secondary">
+            Educación preescolar bilingüe y sensorial con grupos reducidos y acompañamiento cercano.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-open-sheet="brochure-sheet"
+          class="btn-split btn-split-forest"
+        >
+          <span>Descargar folleto</span>
+          <span class="btn-split-icon" aria-hidden="true">
+            <Icon name="download" class="w-4 h-4" />
+          </span>
+        </button>
+      </div>
+
+      <!-- Explore -->
+      <div data-gsap-footer-col class="lg:col-span-2 flex flex-col gap-4">
+        <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+          Explorar
+        </p>
+        <ul class="flex flex-col gap-2.5 p-0 list-none">
+          {
+            exploreLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-block py-0.5 text-[14px] text-ink-primary hover:text-accent-forest transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Visit -->
+      <div data-gsap-footer-col class="lg:col-span-3 flex flex-col gap-4">
+        <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+          Visítanos
+        </p>
+        <div class="flex flex-col gap-2.5 text-[14px] leading-[1.6] text-ink-primary">
+          <p>{SITE.address}</p>
+          <p class="text-ink-secondary">{SITE.hours}</p>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div data-gsap-footer-col class="lg:col-span-3 flex flex-col gap-4">
+        <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+          Contacto
+        </p>
+        <ul class="flex flex-col gap-2.5 p-0 list-none text-[14px]">
+          <li>
+            <a href={SITE.phoneHref} class="text-ink-primary hover:text-accent-forest transition-colors">
+              {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="text-ink-primary hover:text-accent-forest transition-colors">
+              {SITE.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent-forest font-medium hover:underline"
+            >
+              WhatsApp directo
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Row -->
+    <div class="mt-14 lg:mt-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-ink-secondary">
+      <p>© 2026 {SITE.name}. Todos los derechos reservados.</p>
+      <button
+        type="button"
+        data-open-sheet="privacy-sheet"
+        class="text-left sm:text-right text-ink-primary hover:text-accent-forest underline underline-offset-4 cursor-pointer bg-transparent border-0 p-0 text-[13px]"
+      >
+        Política de privacidad
+      </button>
+    </div>
+  </div>
+</footer>
