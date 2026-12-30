@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://wise-violet-peafowl-93.hostingersite.com',
+  site: 'https://kindergarten.alexoropesa.com',
   output: 'static',
   build: {
     inlineStylesheets: 'always',
@@ -16,8 +16,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/home-static'),
       customPages: [
-        'https://wise-violet-peafowl-93.hostingersite.com/',
-        'https://wise-violet-peafowl-93.hostingersite.com/folleto-luma-kinder.html',
+        'https://kindergarten.alexoropesa.com/',
+        'https://kindergarten.alexoropesa.com/folleto-luma-kinder.html',
       ],
       lastmod: new Date(),
     }),

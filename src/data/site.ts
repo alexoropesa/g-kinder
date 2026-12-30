@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Luma Kinder',
   shortName: 'Luma',
   tagline: 'Educación Preescolar Bilingüe y Sensorial',
-  url: 'https://wise-violet-peafowl-93.hostingersite.com',
+  url: 'https://kindergarten.alexoropesa.com',
   phoneDisplay: '+52 55 4162 8940',
   phoneHref: 'tel:+525541628940',
   email: 'admisiones@lumakinder.edu.mx',

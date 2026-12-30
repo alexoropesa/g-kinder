@@ -46,5 +46,5 @@ Allow: /
 Disallow: /api/
 Disallow: /home-static
 
-Sitemap: https://wise-violet-peafowl-93.hostingersite.com/sitemap.xml
-# LLMs Summary: https://wise-violet-peafowl-93.hostingersite.com/llms.txt
+Sitemap: https://kindergarten.alexoropesa.com/sitemap.xml
+# LLMs Summary: https://kindergarten.alexoropesa.com/llms.txt

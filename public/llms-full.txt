@@ -2,7 +2,7 @@
 
 > Luma Kinder es un centro de educación preescolar bilingüe (español–inglés) y sensorial ubicado en San Miguel Chapultepec, Ciudad de México, inspirado en pedagogía Montessori para niños y niñas de 2 a 5 años.
 
-- **Sitio oficial**: https://wise-violet-peafowl-93.hostingersite.com
+- **Sitio oficial**: https://kindergarten.alexoropesa.com
 - **Dirección**: Av. Parque Lira 248, Col. San Miguel Chapultepec, C.P. 11850, CDMX, México
 - **Horario**: Lunes a Viernes, 07:30 – 17:30
 - **Teléfono y WhatsApp**: +52 55 4162 8940
@@ -78,8 +78,8 @@
 
 ## Enlaces y Descubrimiento
 
-- Inicio: https://wise-violet-peafowl-93.hostingersite.com/
-- Folleto de Programas: https://wise-violet-peafowl-93.hostingersite.com/folleto-luma-kinder.html
-- Política de Privacidad: https://wise-violet-peafowl-93.hostingersite.com/privacidad
-- Resumen LLMs: https://wise-violet-peafowl-93.hostingersite.com/llms.txt
-- MCP Server Card: https://wise-violet-peafowl-93.hostingersite.com/.well-known/mcp/server-card.json
+- Inicio: https://kindergarten.alexoropesa.com/
+- Folleto de Programas: https://kindergarten.alexoropesa.com/folleto-luma-kinder.html
+- Política de Privacidad: https://kindergarten.alexoropesa.com/privacidad
+- Resumen LLMs: https://kindergarten.alexoropesa.com/llms.txt
+- MCP Server Card: https://kindergarten.alexoropesa.com/.well-known/mcp/server-card.json

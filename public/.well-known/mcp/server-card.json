@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "title": "Luma Kinder — Admisiones y Programas Preescolares",
   "description": "Información institucional, programas Montessori bilingües (2 a 5 años), colegiaturas y reserva de tours escolares gratuitos en Luma Kinder (CDMX).",
-  "endpoint": "https://wise-violet-peafowl-93.hostingersite.com/api/mcp",
-  "url": "https://wise-violet-peafowl-93.hostingersite.com/api/mcp",
+  "endpoint": "https://kindergarten.alexoropesa.com/api/mcp",
+  "url": "https://kindergarten.alexoropesa.com/api/mcp",
   "protocolVersion": "2025-06-18",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://wise-violet-peafowl-93.hostingersite.com/api/mcp"
+    "endpoint": "https://kindergarten.alexoropesa.com/api/mcp"
   },
   "serverInfo": {
     "name": "luma-kinder-mcp",
@@ -17,7 +17,7 @@
     "version": "1.0.0",
     "description": "Información institucional, programas Montessori bilingües (2 a 5 años), colegiaturas y reserva de tours escolares gratuitos en Luma Kinder (CDMX)."
   },
-  "documentationUrl": "https://wise-violet-peafowl-93.hostingersite.com/llms.txt",
+  "documentationUrl": "https://kindergarten.alexoropesa.com/llms.txt",
   "authentication": {
     "required": false
   },
@@ -38,12 +38,12 @@
   ],
   "resources": [
     {
-      "uri": "https://wise-violet-peafowl-93.hostingersite.com/llms.txt",
+      "uri": "https://kindergarten.alexoropesa.com/llms.txt",
       "name": "Resumen para LLMs",
       "mimeType": "text/markdown"
     },
     {
-      "uri": "https://wise-violet-peafowl-93.hostingersite.com/llms-full.txt",
+      "uri": "https://kindergarten.alexoropesa.com/llms-full.txt",
       "name": "Documentación Completa Institucional",
       "mimeType": "text/markdown"
     }
