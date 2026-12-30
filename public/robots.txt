@@ -2,40 +2,49 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 # Explicit AI Search & Assistant Crawlers Allowed
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
+Disallow: /home-static
 
-Sitemap: https://wise-violet-peafowl-93.hostingersite.com/sitemap-index.xml
+Sitemap: https://wise-violet-peafowl-93.hostingersite.com/sitemap.xml
 # LLMs Summary: https://wise-violet-peafowl-93.hostingersite.com/llms.txt

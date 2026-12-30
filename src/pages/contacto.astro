@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FooterSection from '@/components/FooterSection.astro';
+import { SITE, WHATSAPP_URL, PROGRAMS } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Contacto y Admisiones · ${SITE.name}`}
+  description="Contacta al equipo de admisiones de Luma Kinder en San Miguel Chapultepec, CDMX. Teléfono, correo, WhatsApp directo y agenda de tours escolares gratuitos."
+>
+  <article class="w-full bg-canvas pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+      <div class="max-w-3xl flex flex-col gap-12">
+        <header class="flex flex-col gap-4">
+          <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+            Contacto y Admisiones
+          </p>
+          <h1 class="font-heading text-[34px] sm:text-[52px] font-light leading-[1.08] tracking-[-0.02em] text-ink-primary">
+            Hablemos sobre los primeros años de tu hijo.
+          </h1>
+          <p class="text-[16px] leading-[1.65] text-ink-secondary">
+            Ofrecemos recorridos individuales y gratuitos de 45 minutos en horario escolar para que conozcas nuestras aulas, jardín y dirección pedagógica.
+          </p>
+        </header>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="rounded-[20px] bg-surface-warm p-6 flex flex-col gap-2">
+            <h2 class="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+              Ubicación y horario
+            </h2>
+            <p class="text-[15px] leading-[1.6] text-ink-primary">{SITE.address}</p>
+            <p class="text-[14px] text-ink-secondary">{SITE.hours}</p>
+          </div>
+
+          <div class="rounded-[20px] bg-surface-warm p-6 flex flex-col gap-2">
+            <h2 class="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+              Canales directos
+            </h2>
+            <p class="text-[15px]">
+              <a href={SITE.phoneHref} class="text-ink-primary font-medium hover:text-accent-forest">
+                {SITE.phoneDisplay}
+              </a>
+            </p>
+            <p class="text-[15px]">
+              <a href={`mailto:${SITE.email}`} class="text-ink-primary font-medium hover:text-accent-forest">
+                {SITE.email}
+              </a>
+            </p>
+            <p class="text-[14px]">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent-forest font-medium underline underline-offset-4"
+              >
+                Iniciar chat por WhatsApp
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-4">
+          <h2 class="font-heading text-[24px] font-normal text-ink-primary">
+            Colegiaturas y niveles
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {
+              PROGRAMS.map((p) => (
+                <div class="rounded-[18px] bg-surface-warm p-5 flex flex-col gap-1.5">
+                  <h3 class="text-[16px] font-medium text-ink-primary">{p.label}</h3>
+                  <p class="text-[13px] text-ink-secondary">{p.ageRange} · {p.schedule}</p>
+                  <p class="text-[15px] font-medium text-accent-forest tabular-nums">{p.tuition}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/#admisiones" class="btn-split btn-split-forest">
+            <span>Ir al formulario de tour</span>
+          </a>
+          <a
+            href="/folleto-luma-kinder.html"
+            class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[12px] bg-surface-warm text-ink-primary text-[14px] font-medium hover:bg-surface-muted transition-colors"
+          >
+            Ver folleto imprimible
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <FooterSection />
+</BaseLayout>

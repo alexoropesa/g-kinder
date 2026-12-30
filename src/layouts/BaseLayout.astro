@@ -16,15 +16,17 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  canonicalPath?: string;
 }
 
 const {
   title = `${SITE.name} — Educación Preescolar Bilingüe y Sensorial`,
   description = 'Programas de Pre-Kinder, Kindergarten y talleres vespertinos con pedagogía Montessori, grupos reducidos 1:6 y entorno seguro. Agenda tu tour escolar.',
   ogImage = '/og-luma-kinder.jpg',
+  canonicalPath,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, SITE.url).href;
+const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).href;
 const ogImageURL = new URL(ogImage, SITE.url).href;
 const logoURL = new URL('/favicon.svg', SITE.url).href;
 

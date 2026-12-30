@@ -28,11 +28,11 @@ const programImages = {
         data-program-tablist
         class="relative inline-flex flex-wrap gap-1.5 p-1.5 rounded-[16px] bg-canvas"
       >
-        <!-- Physical GPU clip-path sliding indicator driven by Motion -->
+        <!-- Physical GPU sliding pill indicator driven by Motion (never overlaps inactive tabs) -->
         <div
           id="program-tab-indicator"
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-accent-forest will-change-[clip-path]"
+          class="pointer-events-none absolute top-0 left-0 w-0 h-0 rounded-[12px] bg-accent-forest will-change-transform"
         >
         </div>
 
@@ -191,6 +191,10 @@ const programImages = {
 <style>
   .program-tab[aria-selected='true'] {
     color: var(--color-ink-inverse);
+    background-color: var(--color-accent-forest);
+  }
+  [data-program-tablist][data-indicator-ready='true'] .program-tab[aria-selected='true'] {
+    background-color: transparent;
   }
   .program-tab[aria-selected='false'] {
     color: var(--color-ink-primary);

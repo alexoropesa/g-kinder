@@ -1,5 +1,33 @@
 import { defineMiddleware } from 'astro:middleware';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { SITE, PROGRAMS, METHODOLOGY_PILLARS, FAQS } from '@/data/site';
+
+let cachedHomeHtml: string | null = null;
+
+async function getPrerenderedHomeHtml(): Promise<string | null> {
+  if (cachedHomeHtml) return cachedHomeHtml;
+
+  const candidates = [
+    path.resolve(process.cwd(), 'client/home-static/index.html'),
+    path.resolve(process.cwd(), 'dist/client/home-static/index.html'),
+    path.resolve(process.cwd(), 'public_html/client/home-static/index.html'),
+  ];
+
+  for (const candidate of candidates) {
+    try {
+      const html = await readFile(candidate, 'utf-8');
+      if (html && html.includes('<!DOCTYPE html') || html.includes('<!doctype html')) {
+        cachedHomeHtml = html;
+        return html;
+      }
+    } catch {
+      // Try next candidate path
+    }
+  }
+
+  return null;
+}
 
 function prefersMarkdown(acceptHeader: string | null): boolean {
   if (!acceptHeader) return false;
@@ -7,7 +35,6 @@ function prefersMarkdown(acceptHeader: string | null): boolean {
   if (!lower.includes('text/markdown')) return false;
   if (!lower.includes('text/html')) return true;
 
-  // Compare quality weights when both text/markdown and text/html are listed
   const parseQ = (mime: string): number => {
     const match = lower.match(new RegExp(`${mime.replace('/', '\\/')}(?:[^,]*;\\s*q=([0-9.]+))?`));
     if (!match) return 0;
@@ -33,8 +60,9 @@ function buildHomepageMarkdown(): string {
 > Educación preescolar bilingüe (español–inglés) y sensorial con pedagogía Montessori para niños de 2 a 5 años en Ciudad de México. Grupos reducidos (proporción 1:6), cocina orgánica propia y 650 m² de jardín educativo.
 
 - Sitio web: ${SITE.url}
-- Tour escolar: Visita guiada individual de 45 minutos sin costo (${SITE.url}/#admisiones)
-- Folleto imprimible: ${SITE.url}/folleto-luma-kinder.html
+- Nosotros: ${SITE.url}/nosotros
+- Contacto y admisiones: ${SITE.url}/contacto
+- Folleto y colegiaturas: ${SITE.url}/folleto-luma-kinder.html
 - Política de privacidad: ${SITE.url}/privacidad
 - Resumen LLMs: ${SITE.url}/llms.txt
 
@@ -68,13 +96,17 @@ ${faqLines}
 
 const DISCOVERY_LINK_HEADER = [
   '</llms.txt>; rel="describedby"; type="text/markdown"',
-  '</sitemap-index.xml>; rel="sitemap"; type="application/xml"',
+  '</sitemap.xml>; rel="sitemap"; type="application/xml"',
   '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
 ].join(', ');
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
   const method = context.request.method.toUpperCase();
+
+  if (!context.isPrerendered && (pathname === '/home-static' || pathname === '/home-static/')) {
+    return Response.redirect(new URL('/', context.url.origin), 301);
+  }
 
   if ((pathname === '/' || pathname === '') && (method === 'GET' || method === 'HEAD')) {
     if (prefersMarkdown(context.request.headers.get('accept'))) {
@@ -86,6 +118,19 @@ export const onRequest = defineMiddleware(async (context, next) => {
           Vary: 'Accept',
           Link: DISCOVERY_LINK_HEADER,
           'Cache-Control': 'public, max-age=300',
+        },
+      });
+    }
+
+    const staticHtml = await getPrerenderedHomeHtml();
+    if (staticHtml) {
+      return new Response(method === 'HEAD' ? null : staticHtml, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          Vary: 'Accept',
+          Link: DISCOVERY_LINK_HEADER,
+          'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600',
         },
       });
     }

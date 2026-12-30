@@ -104,25 +104,29 @@ export function initMotionUI() {
 
   const moveProgramIndicator = (tab: HTMLElement, instant = false) => {
     if (!tabList || !tabIndicator) return;
-    const listWidth = tabList.clientWidth;
-    const listHeight = tabList.clientHeight;
-    if (!listWidth || !listHeight) return;
+    const width = tab.offsetWidth;
+    const height = tab.offsetHeight;
+    if (!width || !height) return;
 
-    const top = tab.offsetTop;
-    const left = tab.offsetLeft;
-    const right = Math.max(0, listWidth - (left + tab.offsetWidth));
-    const bottom = Math.max(0, listHeight - (top + tab.offsetHeight));
-    const targetClip = `inset(${top}px ${right}px ${bottom}px ${left}px round 12px)`;
+    const x = tab.offsetLeft;
+    const y = tab.offsetTop;
+    tabList.setAttribute('data-indicator-ready', 'true');
 
     if (instant || prefersReducedMotion()) {
-      tabIndicator.style.clipPath = targetClip;
+      tabIndicator.style.width = `${width}px`;
+      tabIndicator.style.height = `${height}px`;
+      tabIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       return;
     }
 
     animate(
       tabIndicator,
-      { clipPath: targetClip },
-      { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
+      {
+        width: `${width}px`,
+        height: `${height}px`,
+        transform: `translate3d(${x}px, ${y}px, 0)`,
+      },
+      { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
     );
   };
 

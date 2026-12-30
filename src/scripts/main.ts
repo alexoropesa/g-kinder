@@ -108,9 +108,9 @@ function boot() {
 
   if ('requestIdleCallback' in window) {
     (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void })
-      .requestIdleCallback(loadScrollEngines, { timeout: 1800 });
+      .requestIdleCallback(loadScrollEngines, { timeout: 3800 });
   } else {
-    window.setTimeout(loadScrollEngines, 1200);
+    window.setTimeout(loadScrollEngines, 2800);
   }
 }
 

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FooterSection from '@/components/FooterSection.astro';
+import { SITE, METHODOLOGY_PILLARS, TESTIMONIAL_STATS } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Nosotros · ${SITE.name}`}
+  description="Conoce la historia de Luma Kinder, nuestra dirección pedagógica encabezada por la Mtra. Sofía Valdés y nuestra metodología Montessori bilingüe en CDMX."
+>
+  <article class="w-full bg-canvas pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
+      <div class="max-w-3xl flex flex-col gap-12">
+        <header class="flex flex-col gap-4">
+          <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-ink-secondary">
+            Sobre {SITE.name}
+          </p>
+          <h1 class="font-heading text-[34px] sm:text-[52px] font-light leading-[1.08] tracking-[-0.02em] text-ink-primary">
+            14 años acompañando infancias con calma y vínculo.
+          </h1>
+          <p class="text-[16px] leading-[1.65] text-ink-secondary">
+            Nacimos en San Miguel Chapultepec con una convicción clara: los primeros cinco años de vida merecen espacios luminosos, grupos pequeños (proporción 1:6) y educadoras que respeten el ritmo emocional y curioso de cada niño.
+          </p>
+        </header>
+
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {
+            TESTIMONIAL_STATS.map((stat) => (
+              <div class="rounded-[20px] bg-surface-warm p-6 flex flex-col gap-2">
+                <p class="font-heading text-[36px] font-light leading-none text-ink-primary tabular-nums">
+                  {stat.value}
+                </p>
+                <p class="text-[14px] leading-[1.5] text-ink-secondary">{stat.label}</p>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="flex flex-col gap-4">
+          <h2 class="font-heading text-[26px] font-normal text-ink-primary">
+            Dirección Pedagógica
+          </h2>
+          <p class="text-[15px] leading-[1.65] text-ink-secondary">
+            Nuestro campus es dirigido por la <strong>Mtra. Sofía Valdés</strong>, especialista con 16 años de experiencia en educación inicial Montessori y acompañamiento a familias. Cada aula cuenta con dos guías —una en español y una en inglés— para lograr inmersión bilingüe 50/50 desde rutinas reales.
+          </p>
+        </section>
+
+        <section class="flex flex-col gap-4">
+          <h2 class="font-heading text-[26px] font-normal text-ink-primary">
+            Pilares educativos
+          </h2>
+          <ul class="flex flex-col gap-4 p-0 list-none">
+            {
+              METHODOLOGY_PILLARS.map((pillar) => (
+                <li class="rounded-[18px] bg-surface-warm p-5 flex flex-col gap-1.5">
+                  <h3 class="text-[16px] font-medium text-ink-primary">{pillar.title}</h3>
+                  <p class="text-[14px] leading-[1.55] text-ink-secondary">{pillar.description}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/#admisiones" class="btn-split btn-split-forest">
+            <span>Agendar tour escolar</span>
+          </a>
+          <a
+            href="/contacto"
+            class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[12px] bg-surface-warm text-ink-primary text-[14px] font-medium hover:bg-surface-muted transition-colors"
+          >
+            Ver contacto y ubicación
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <FooterSection />
+</BaseLayout>

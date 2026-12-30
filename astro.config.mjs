@@ -14,7 +14,7 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.includes('/404'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/404') && !page.includes('/home-static'),
       customPages: [
         'https://wise-violet-peafowl-93.hostingersite.com/',
         'https://wise-violet-peafowl-93.hostingersite.com/folleto-luma-kinder.html',
