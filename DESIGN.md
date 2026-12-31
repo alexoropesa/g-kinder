@@ -1,8 +1,5 @@
 # DESIGN.md — Luma Kinder Design System
 
-> **Fuente Única de Verdad (Single Source of Truth)** para el sistema visual y arquitectónico de **Luma Kinder** (Landing Page de Programas de Aprendizaje Preescolar).
-> Extraído de los tokens visuales y estructura funcional de `olea-wellness.framer.website`, adaptado al dominio educativo preescolar bajo las reglas globales de tipografía, accesibilidad, rendimiento y anti-slop.
-
 ---
 
 ## 1. Design Principles
